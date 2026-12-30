@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinCalc India — Free Online EMI, SIP, FD, GST & Discount Calculators</title>
+    <meta name="description" content="Free, fast, and accurate Indian Rupee (₹) finance calculators. Calculate Home/Car/Personal Loan EMI, Mutual Fund SIP, Fixed Deposit (FD), GST (CGST/SGST), and Discounts online.">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        teal: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Range Slider Styling for Fintech Polish */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        .dark input[type="range"] {
+            background: #334155;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0d9488;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0d9488;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.4);
+            cursor: pointer;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Smooth hide scrollbar for mobile tab strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-300 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Header / Brand & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#emi" onclick="switchTool('emi'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 flex items-center justify-center shadow-md shadow-teal-600/20 group-hover:scale-105 transition-transform">
+                    <span class="text-white font-extrabold text-lg leading-none">₹</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">FinCalc <span class="text-teal-600 dark:text-teal-400">India</span></span>
+                    <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Smart Rupee Calculators</span>
+                </div>
+            </a>
+
+            <!-- Desktop Quick Tool Tabs -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                <button data-tab="emi" onclick="switchTool('emi')" class="tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Loan EMI</button>
+                <button data-tab="sip" onclick="switchTool('sip')" class="tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">SIP</button>
+                <button data-tab="fd" onclick="switchTool('fd')" class="tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">FD</button>
+                <button data-tab="gst" onclick="switchTool('gst')" class="tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">GST</button>
+                <button data-tab="discount" onclick="switchTool('discount')" class="tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Discount & %</button>
+            </nav>
+
+            <!-- Dark / Light Mode Toggle -->
+            <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors shrink-0">
+                <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+                <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Horizontal Scrollable Tool Navigation -->
+        <div class="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 flex gap-2 overflow-x-auto no-scrollbar">
+            <button data-tab="emi" onclick="switchTool('emi')" class="tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Loan EMI</button>
+            <button data-tab="sip" onclick="switchTool('sip')" class="tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">SIP</button>
+            <button data-tab="fd" onclick="switchTool('fd')" class="tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">FD</button>
+            <button data-tab="gst" onclick="switchTool('gst')" class="tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">GST</button>
+            <button data-tab="discount" onclick="switchTool('discount')" class="tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all">Discount & %</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Top AdSense Placeholder Slot (Leaderboard / Responsive Banner) -->
+        <div class="mb-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/50 py-3 px-4 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement Space (AdSense Ready)</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Replace this block with your responsive 728×90 or auto-ad snippet</p>
+        </div>
+
+        <!-- Main 2-Column Layout: Calculators + Optional Sidebar Ad/Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Active Calculator Card -->
+            <div class="lg:col-span-8">
+
+                <!-- ==================== 1. LOAN EMI CALCULATOR ==================== -->
+                <section id="panel-emi" class="tool-panel fade-in bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Loan EMI Calculator</h1>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Plan Home, Car, or Personal Loans with instant monthly EMI & interest breakdown.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold border border-teal-200 dark:border-teal-800">₹ INR • en-IN</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <!-- Inputs -->
+                        <div class="md:col-span-7 space-y-6">
+                            <!-- Loan Amount -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="emi-amount" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Loan Amount</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 mr-1">₹</span>
+                                        <input id="emi-amount" type="number" min="10000" max="50000000" step="10000" value="2500000" class="w-28 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                    </div>
+                                </div>
+                                <input id="emi-amount-slider" type="range" min="10000" max="20000000" step="50000" value="2500000" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>₹10,000</span>
+                                    <span id="emi-amount-words" class="font-medium text-teal-600 dark:text-teal-400">25.00 Lakhs</span>
+                                    <span>₹2 Cr</span>
+                                </div>
+                            </div>
+
+                            <!-- Interest Rate -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="emi-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Interest Rate (p.a.)</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="emi-rate" type="number" min="1" max="30" step="0.1" value="8.5" class="w-16 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 ml-1">%</span>
+                                    </div>
+                                </div>
+                                <input id="emi-rate-slider" type="range" min="1" max="24" step="0.1" value="8.5" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1%</span>
+                                    <span>24%</span>
+                                </div>
+                            </div>
+
+                            <!-- Tenure -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="emi-tenure" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Loan Tenure</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="emi-tenure" type="number" min="1" max="40" step="1" value="20" class="w-14 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 ml-1">Yr</span>
+                                    </div>
+                                </div>
+                                <input id="emi-tenure-slider" type="range" min="1" max="30" step="1" value="20" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1 Yr</span>
+                                    <span>30 Yrs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results & Visual Donut Breakdown -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <!-- CSS Conic Gradient Donut Chart -->
+                            <div id="emi-donut" class="w-44 h-44 rounded-full flex items-center justify-center shadow-inner mb-5 transition-all" style="background: conic-gradient(#0d9488 0% 50%, #f59e0b 50% 100%);">
+                                <div class="w-32 h-32 rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center text-center px-2 shadow-sm">
+                                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">Monthly EMI</span>
+                                    <span id="emi-monthly" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">₹0</span>
+                                </div>
+                            </div>
+
+                            <!-- Legend & Summary -->
+                            <div class="w-full space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                                        <span class="w-3 h-3 rounded-full bg-teal-600"></span> Principal
+                                    </span>
+                                    <span id="emi-principal" class="font-bold text-slate-900 dark:text-white">₹0</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+                                        <span class="w-3 h-3 rounded-full bg-amber-500"></span> Total Interest
+                                    </span>
+                                    <span id="emi-interest" class="font-bold text-amber-600 dark:text-amber-400">₹0</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-teal-50 dark:bg-teal-900/30 border border-teal-200 dark:border-teal-800">
+                                    <span class="font-semibold text-teal-800 dark:text-teal-300">Total Payment</span>
+                                    <span id="emi-total" class="font-extrabold text-teal-700 dark:text-teal-300">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. SIP CALCULATOR ==================== -->
+                <section id="panel-sip" class="tool-panel hidden fade-in bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">SIP Calculator</h1>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Estimate wealth creation from monthly Mutual Fund Systematic Investment Plans.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">Mutual Funds</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7 space-y-6">
+                            <!-- Monthly Investment -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="sip-amount" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Monthly Investment</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mr-1">₹</span>
+                                        <input id="sip-amount" type="number" min="500" max="500000" step="500" value="10000" class="w-24 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                    </div>
+                                </div>
+                                <input id="sip-amount-slider" type="range" min="500" max="100000" step="500" value="10000" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>₹500</span>
+                                    <span>₹1,00,000/mo</span>
+                                </div>
+                            </div>
+
+                            <!-- Expected Return Rate -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="sip-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Expected Return (p.a.)</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="sip-rate" type="number" min="1" max="30" step="0.5" value="12" class="w-16 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400 ml-1">%</span>
+                                    </div>
+                                </div>
+                                <input id="sip-rate-slider" type="range" min="1" max="30" step="0.5" value="12" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1%</span>
+                                    <span>30%</span>
+                                </div>
+                            </div>
+
+                            <!-- Time Period -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="sip-years" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Time Period</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="sip-years" type="number" min="1" max="40" step="1" value="10" class="w-14 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-emerald-600 dark:text-emerald-400 ml-1">Yr</span>
+                                    </div>
+                                </div>
+                                <input id="sip-years-slider" type="range" min="1" max="40" step="1" value="10" class="w-full">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>1 Yr</span>
+                                    <span>40 Yrs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results & Visual Progress Bar -->
+                        <div class="md:col-span-5 space-y-4">
+                            <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/20 text-center">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Total Value</span>
+                                <p id="sip-total" class="text-3xl font-extrabold mt-1">₹0</p>
+                                <p id="sip-total-words" class="text-xs text-emerald-100 mt-1">0 Lakhs</p>
+                            </div>
+
+                            <!-- Visual Breakdown Bar -->
+                            <div>
+                                <div class="w-full h-4 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
+                                    <div id="sip-bar-invested" class="bg-slate-600 dark:bg-slate-400 h-full transition-all duration-300" style="width: 50%"></div>
+                                    <div id="sip-bar-returns" class="bg-emerald-500 h-full transition-all duration-300" style="width: 50%"></div>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 font-medium">
+                                    <span>Invested</span>
+                                    <span>Est. Returns</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="text-slate-600 dark:text-slate-300">Invested Amount</span>
+                                    <span id="sip-invested" class="font-bold">₹0</span>
+                                </div>
+                                <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/60">
+                                    <span class="text-emerald-700 dark:text-emerald-300 font-medium">Est. Returns</span>
+                                    <span id="sip-returns" class="font-bold text-emerald-600 dark:text-emerald-400">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. FD CALCULATOR ==================== -->
+                <section id="panel-fd" class="tool-panel hidden fade-in bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">FD Calculator</h1>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Calculate Fixed Deposit maturity value with quarterly or annual compounding.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold border border-teal-200 dark:border-teal-800">Fixed Deposit</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7 space-y-6">
+                            <!-- Deposit Amount -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="fd-amount" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Total Deposit</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 mr-1">₹</span>
+                                        <input id="fd-amount" type="number" min="1000" max="50000000" step="1000" value="100000" class="w-28 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                    </div>
+                                </div>
+                                <input id="fd-amount-slider" type="range" min="5000" max="2500000" step="5000" value="100000" class="w-full">
+                            </div>
+
+                            <!-- Rate of Interest -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="fd-rate" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Interest Rate (p.a.)</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="fd-rate" type="number" min="1" max="15" step="0.1" value="7.1" class="w-16 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 ml-1">%</span>
+                                    </div>
+                                </div>
+                                <input id="fd-rate-slider" type="range" min="1" max="15" step="0.1" value="7.1" class="w-full">
+                            </div>
+
+                            <!-- Tenure -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="fd-years" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Tenure (Years)</label>
+                                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                                        <input id="fd-years" type="number" min="1" max="25" step="1" value="5" class="w-14 bg-transparent text-right text-sm font-bold focus:outline-none">
+                                        <span class="text-sm font-bold text-teal-600 dark:text-teal-400 ml-1">Yr</span>
+                                    </div>
+                                </div>
+                                <input id="fd-years-slider" type="range" min="1" max="25" step="1" value="5" class="w-full">
+                            </div>
+
+                            <!-- Compounding Frequency -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <label for="fd-compound" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Compounding</label>
+                                <select id="fd-compound" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <option value="4" selected>Quarterly (Standard)</option>
+                                    <option value="1">Yearly</option>
+                                    <option value="2">Half-Yearly</option>
+                                    <option value="12">Monthly</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="md:col-span-5 space-y-4">
+                            <div class="p-5 rounded-2xl bg-gradient-to-br from-teal-700 to-cyan-600 text-white shadow-lg shadow-teal-700/20 text-center">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-teal-100">Maturity Value</span>
+                                <p id="fd-total" class="text-3xl font-extrabold mt-1">₹0</p>
+                            </div>
+
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="text-slate-600 dark:text-slate-300">Principal Amount</span>
+                                    <span id="fd-principal" class="font-bold">₹0</span>
+                                </div>
+                                <div class="flex justify-between p-3 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800/60">
+                                    <span class="text-teal-700 dark:text-teal-300 font-medium">Interest Earned</span>
+                                    <span id="fd-interest" class="font-bold text-teal-600 dark:text-teal-400">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. GST CALCULATOR ==================== -->
+                <section id="panel-gst" class="tool-panel hidden fade-in bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">GST Calculator</h1>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Add or remove Goods & Services Tax with automatic CGST / SGST split.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">5% • 12% • 18% • 28%</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Mode Toggle -->
+                        <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl max-w-sm">
+                            <button id="gst-mode-add" onclick="setGstMode('add')" class="flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-950 text-teal-600 dark:text-teal-400 shadow-sm">Add GST (+)</button>
+                            <button id="gst-mode-remove" onclick="setGstMode('remove')" class="flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400">Remove GST (−)</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Amount Input -->
+                            <div>
+                                <label for="gst-amount" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Amount (₹)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-teal-600 dark:text-teal-400 font-bold">₹</span>
+                                    <input id="gst-amount" type="number" min="0" step="10" value="10000" class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                </div>
+                            </div>
+
+                            <!-- GST Rate Buttons -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Select GST Slab</label>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button onclick="setGstRate(5)" data-gstrate="5" class="gst-rate-btn py-3 rounded-xl text-sm font-bold border transition-all">5%</button>
+                                    <button onclick="setGstRate(12)" data-gstrate="12" class="gst-rate-btn py-3 rounded-xl text-sm font-bold border transition-all">12%</button>
+                                    <button onclick="setGstRate(18)" data-gstrate="18" class="gst-rate-btn py-3 rounded-xl text-sm font-bold border transition-all">18%</button>
+                                    <button onclick="setGstRate(28)" data-gstrate="28" class="gst-rate-btn py-3 rounded-xl text-sm font-bold border transition-all">28%</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Base Amount</span>
+                                <p id="gst-base" class="text-lg font-extrabold mt-1">₹0</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total GST</span>
+                                <p id="gst-tax" class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1">₹0</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">CGST / SGST (Each)</span>
+                                <p id="gst-split" class="text-lg font-extrabold text-teal-600 dark:text-teal-400 mt-1">₹0</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-teal-600 text-white shadow-md">
+                                <span class="text-xs text-teal-100 font-medium">Final Amount</span>
+                                <p id="gst-final" class="text-lg font-extrabold mt-1">₹0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 5. DISCOUNT & PERCENTAGE CALCULATOR ==================== -->
+                <section id="panel-discount" class="tool-panel hidden fade-in bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+                    <div class="mb-6">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Discount & Percentage Calculator</h1>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Quickly find sale savings, final prices, or simple percentages.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Discount Finder -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <h2 class="font-bold text-base text-slate-900 dark:text-white">Shopping Discount</h2>
+                            <div>
+                                <label for="disc-price" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Original Price (₹)</label>
+                                <input id="disc-price" type="number" min="0" value="2499" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div>
+                                <label for="disc-percent" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Discount (%)</label>
+                                <input id="disc-percent" type="number" min="0" max="100" value="25" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-600 dark:text-slate-400">You Save</span>
+                                    <span id="disc-savings" class="font-bold text-emerald-600 dark:text-emerald-400">₹0</span>
+                                </div>
+                                <div class="flex justify-between text-base">
+                                    <span class="font-semibold">Final Price</span>
+                                    <span id="disc-final" class="font-extrabold text-teal-600 dark:text-teal-400">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simple Percentage Finder -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <h2 class="font-bold text-base text-slate-900 dark:text-white">Quick Percentage Finder</h2>
+                            <div>
+                                <label for="pct-val" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">What is X %</label>
+                                <input id="pct-val" type="number" value="18" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div>
+                                <label for="pct-of" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">of Value (Y)</label>
+                                <input id="pct-of" type="number" value="50000" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                                <span class="text-sm font-semibold text-slate-600 dark:text-slate-400">Result</span>
+                                <span id="pct-result" class="text-2xl font-extrabold text-teal-600 dark:text-teal-400">9,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== HOW TO USE & FAQ ACCORDION ==================== -->
+                <section class="mt-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+                    <h2 class="text-xl font-extrabold mb-1 text-slate-900 dark:text-white">How to Use & Frequently Asked Questions</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">All calculations run instantaneously inside your browser—zero data is sent to any server.</p>
+
+                    <div class="space-y-3" id="faq-list">
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                <span>How is Loan EMI calculated?</span>
+                                <span class="faq-icon text-teal-600 text-lg font-bold leading-none">+</span>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                EMI uses the standard reducing balance formula: <code>E = P × r × (1+r)^n / ((1+r)^n - 1)</code>, where <strong>P</strong> is Principal, <strong>r</strong> is monthly interest rate, and <strong>n</strong> is tenure in months.
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                <span>Are SIP returns guaranteed?</span>
+                                <span class="faq-icon text-teal-600 text-lg font-bold leading-none">+</span>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                No. Mutual fund SIP investments are subject to market risks. The SIP calculator provides an estimate based on your chosen expected annual return rate using monthly compounding.
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+                            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-4 text-left font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                <span>How does the CGST and SGST split work?</span>
+                                <span class="faq-icon text-teal-600 text-lg font-bold leading-none">+</span>
+                            </button>
+                            <div class="hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                For intra-state transactions in India, the total GST is split equally into Central GST (CGST) and State GST (SGST)—for example, an 18% GST slab splits into 9% CGST and 9% SGST.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sidebar Ad Space & Quick Tips -->
+            <aside class="lg:col-span-4 space-y-6">
+                <!-- Sidebar AdSense Placeholder Slot -->
+                <div class="rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/50 p-6 text-center min-h-[260px] flex flex-col items-center justify-center">
+                    <span class="px-2.5 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Ad Slot</span>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Advertisement Space (AdSense Ready)</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Ideal for 300×250 Medium Rectangle or Responsive Sidebar Ad</p>
+                </div>
+
+                <!-- Quick Tool Directory Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <h3 class="font-bold text-base mb-3 text-slate-900 dark:text-white">Quick Calculators</h3>
+                    <div class="space-y-2">
+                        <button onclick="switchTool('emi')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium flex justify-between items-center transition-colors">
+                            <span>Home / Car Loan EMI</span><span class="text-teal-600">→</span>
+                        </button>
+                        <button onclick="switchTool('sip')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium flex justify-between items-center transition-colors">
+                            <span>Mutual Fund SIP</span><span class="text-teal-600">→</span>
+                        </button>
+                        <button onclick="switchTool('fd')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium flex justify-between items-center transition-colors">
+                            <span>Fixed Deposit (FD)</span><span class="text-teal-600">→</span>
+                        </button>
+                        <button onclick="switchTool('gst')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium flex justify-between items-center transition-colors">
+                            <span>GST Calculator (India)</span><span class="text-teal-600">→</span>
+                        </button>
+                        <button onclick="switchTool('discount')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium flex justify-between items-center transition-colors">
+                            <span>Discount & Percentage</span><span class="text-teal-600">→</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Bottom AdSense Placeholder Slot -->
+        <div class="mt-8 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/50 py-3 px-4 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement Space (AdSense Ready)</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">Footer Banner Slot — Swap with your Google AdSense unit</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 mt-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>© 2026 <strong class="text-slate-800 dark:text-slate-200">FinCalc India</strong>. All calculations are for informational purposes only.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="openModal('about')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">About</button>
+                <button onclick="openModal('privacy')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Privacy Policy</button>
+                <button onclick="openModal('terms')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Terms of Service</button>
+                <button onclick="openModal('contact')" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client-Side Modal for About / Privacy / Terms / Contact -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 sm:p-8 shadow-2xl fade-in relative">
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <h2 id="modal-title" class="text-2xl font-extrabold mb-3 text-slate-900 dark:text-white">Title</h2>
+            <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // --- Utility: INR Currency Formatting (en-IN Lakhs/Crores) ---
+        const formatINR = (num) => {
+            if (!isFinite(num)) return '₹0';
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0
+            }).format(Math.round(num));
+        };
+
+        const toLakhsCrores = (num) => {
+            if (num >= 10000000) return (num / 10000000).toFixed(2) + ' Crores';
+            if (num >= 100000) return (num / 100000).toFixed(2) + ' Lakhs';
+            return formatINR(num);
+        };
+
+        // --- Dark / Light Mode ---
+        function initTheme() {
+            const saved = localStorage.getItem('fincalc-theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            }
+        }
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            html.classList.toggle('light', !isDark);
+            localStorage.setItem('fincalc-theme', isDark ? 'dark' : 'light');
+        }
+
+        // --- Tool Tab Switching ---
+        function switchTool(tab) {
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`panel-${tab}`);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.tool-nav-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tab;
+                if (active) {
+                    btn.className = btn.classList.contains('shrink-0')
+                        ? 'tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-teal-600 text-white shadow-sm'
+                        : 'tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-teal-600 dark:text-teal-400 shadow-sm';
+                } else {
+                    btn.className = btn.classList.contains('shrink-0')
+                        ? 'tool-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        : 'tool-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                }
+            });
+        }
+
+        // --- Sync Number Input & Range Slider ---
+        function bindPair(inputId, sliderId, callback) {
+            const input = document.getElementById(inputId);
+            const slider = document.getElementById(sliderId);
+            input.addEventListener('input', () => {
+                slider.value = input.value;
+                callback();
+            });
+            slider.addEventListener('input', () => {
+                input.value = slider.value;
+                callback();
+            });
+        }
+
+        // --- 1. Loan EMI Calculation ---
+        function calcEMI() {
+            const P = parseFloat(document.getElementById('emi-amount').value) || 0;
+            const annualRate = parseFloat(document.getElementById('emi-rate').value) || 0;
+            const years = parseFloat(document.getElementById('emi-tenure').value) || 0;
+            const r = annualRate / 12 / 100;
+            const n = years * 12;
+
+            document.getElementById('emi-amount-words').textContent = toLakhsCrores(P);
+
+            let emi = 0;
+            if (r === 0) {
+                emi = n > 0 ? P / n : 0;
+            } else {
+                emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            }
+            const totalPayment = emi * n;
+            const totalInterest = Math.max(0, totalPayment - P);
+
+            document.getElementById('emi-monthly').textContent = formatINR(emi);
+            document.getElementById('emi-principal').textContent = formatINR(P);
+            document.getElementById('emi-interest').textContent = formatINR(totalInterest);
+            document.getElementById('emi-total').textContent = formatINR(totalPayment);
+
+            const principalPct = totalPayment > 0 ? (P / totalPayment) * 100 : 100;
+            document.getElementById('emi-donut').style.background =
+                `conic-gradient(#0d9488 0% ${principalPct}%, #f59e0b ${principalPct}% 100%)`;
+        }
+
+        // --- 2. SIP Calculation ---
+        function calcSIP() {
+            const P = parseFloat(document.getElementById('sip-amount').value) || 0;
+            const annualRate = parseFloat(document.getElementById('sip-rate').value) || 0;
+            const years = parseFloat(document.getElementById('sip-years').value) || 0;
+            const i = annualRate / 12 / 100;
+            const n = years * 12;
+
+            const invested = P * n;
+            let total = invested;
+            if (i > 0) {
+                total = P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+            }
+            const returns = Math.max(0, total - invested);
+
+            document.getElementById('sip-invested').textContent = formatINR(invested);
+            document.getElementById('sip-returns').textContent = formatINR(returns);
+            document.getElementById('sip-total').textContent = formatINR(total);
+            document.getElementById('sip-total-words').textContent = toLakhsCrores(total);
+
+            const invPct = total > 0 ? (invested / total) * 100 : 50;
+            document.getElementById('sip-bar-invested').style.width = `${invPct}%`;
+            document.getElementById('sip-bar-returns').style.width = `${100 - invPct}%`;
+        }
+
+        // --- 3. FD Calculation ---
+        function calcFD() {
+            const P = parseFloat(document.getElementById('fd-amount').value) || 0;
+            const r = (parseFloat(document.getElementById('fd-rate').value) || 0) / 100;
+            const t = parseFloat(document.getElementById('fd-years').value) || 0;
+            const n = parseInt(document.getElementById('fd-compound').value, 10) || 4;
+
+            const maturity = P * Math.pow(1 + r / n, n * t);
+            const interest = Math.max(0, maturity - P);
+
+            document.getElementById('fd-principal').textContent = formatINR(P);
+            document.getElementById('fd-interest').textContent = formatINR(interest);
+            document.getElementById('fd-total').textContent = formatINR(maturity);
+        }
+
+        // --- 4. GST Calculation ---
+        let gstMode = 'add';
+        let gstRate = 18;
+
+        function setGstMode(mode) {
+            gstMode = mode;
+            const addBtn = document.getElementById('gst-mode-add');
+            const remBtn = document.getElementById('gst-mode-remove');
+            if (mode === 'add') {
+                addBtn.className = 'flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-950 text-teal-600 dark:text-teal-400 shadow-sm';
+                remBtn.className = 'flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400';
+            } else {
+                remBtn.className = 'flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-950 text-teal-600 dark:text-teal-400 shadow-sm';
+                addBtn.className = 'flex-1 py-2 px-4 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400';
+            }
+            calcGST();
+        }
+
+        function setGstRate(rate) {
+            gstRate = rate;
+            document.querySelectorAll('.gst-rate-btn').forEach(btn => {
+                const active = parseInt(btn.getAttribute('data-gstrate'), 10) === rate;
+                btn.className = active
+                    ? 'gst-rate-btn py-3 rounded-xl text-sm font-bold border-2 border-teal-600 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 transition-all'
+                    : 'gst-rate-btn py-3 rounded-xl text-sm font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400 transition-all';
+            });
+            calcGST();
+        }
+
+        function calcGST() {
+            const amount = parseFloat(document.getElementById('gst-amount').value) || 0;
+            let base = 0, tax = 0, final = 0;
+
+            if (gstMode === 'add') {
+                base = amount;
+                tax = (amount * gstRate) / 100;
+                final = amount + tax;
+            } else {
+                base = amount / (1 + gstRate / 100);
+                tax = amount - base;
+                final = amount;
+            }
+
+            document.getElementById('gst-base').textContent = formatINR(base);
+            document.getElementById('gst-tax').textContent = formatINR(tax);
+            document.getElementById('gst-split').textContent = formatINR(tax / 2);
+            document.getElementById('gst-final').textContent = formatINR(final);
+        }
+
+        // --- 5. Discount & Percentage ---
+        function calcDiscount() {
+            const price = parseFloat(document.getElementById('disc-price').value) || 0;
+            const pct = parseFloat(document.getElementById('disc-percent').value) || 0;
+            const savings = (price * pct) / 100;
+            const final = price - savings;
+
+            document.getElementById('disc-savings').textContent = formatINR(savings);
+            document.getElementById('disc-final').textContent = formatINR(final);
+
+            const x = parseFloat(document.getElementById('pct-val').value) || 0;
+            const y = parseFloat(document.getElementById('pct-of').value) || 0;
+            const res = (x * y) / 100;
+            document.getElementById('pct-result').textContent = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(res);
+        }
+
+        // --- FAQ Accordion ---
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isHidden = content.classList.toggle('hidden');
+            icon.textContent = isHidden ? '+' : '−';
+        }
+
+        // --- Modals (About, Privacy, Terms, Contact) ---
+        const modalContent = {
+            about: {
+                title: 'About FinCalc India',
+                body: `<p><strong>FinCalc India</strong> provides fast, free, and easy-to-use financial calculators tailored for Indian Rupee (₹) formatting.</p>
+                       <p>Built as a lightweight static web app, every calculation runs privately in your browser with zero sign-up required.</p>`
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                body: `<p>Your financial inputs (loan amounts, SIP values, FD deposits) never leave your device. We do not store or transmit your calculations to any server.</p>
+                       <p>Only your dark/light theme preference is stored locally in your browser. If third-party ad networks (such as Google AdSense) are enabled, they may use standard cookies to serve relevant ads.</p>`
+            },
+            terms: {
+                title: 'Terms of Service',
+                body: `<p>FinCalc India is provided for informational and educational estimation purposes only. Results do not constitute financial, tax, or investment advice.</p>
+                       <p>Please verify final loan, tax, or investment figures with your bank, chartered accountant, or financial advisor before making decisions.</p>`
+            },
+            contact: {
+                title: 'Contact Us',
+                body: `<p>Have feedback or want to suggest a new calculator?</p>
+                       <form onsubmit="handleContactSubmit(event)" class="space-y-3 pt-2">
+                           <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                           <input type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                           <textarea rows="3" required placeholder="Your message..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                           <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition-colors">Send Message</button>
+                       </form>`
+            }
+        };
+
+        function openModal(key) {
+            const data = modalContent[key];
+            if (!data) return;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = data.body;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('Thank you! Your demo message was received.');
+        }
+
+        // --- Toast System ---
+        function showToast(msg) {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto bg-teal-700 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in';
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        // --- Initialize All Listeners ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            switchTool('emi');
+
+            bindPair('emi-amount', 'emi-amount-slider', calcEMI);
+            bindPair('emi-rate', 'emi-rate-slider', calcEMI);
+            bindPair('emi-tenure', 'emi-tenure-slider', calcEMI);
+
+            bindPair('sip-amount', 'sip-amount-slider', calcSIP);
+            bindPair('sip-rate', 'sip-rate-slider', calcSIP);
+            bindPair('sip-years', 'sip-years-slider', calcSIP);
+
+            bindPair('fd-amount', 'fd-amount-slider', calcFD);
+            bindPair('fd-rate', 'fd-rate-slider', calcFD);
+            bindPair('fd-years', 'fd-years-slider', calcFD);
+            document.getElementById('fd-compound').addEventListener('change', calcFD);
+
+            document.getElementById('gst-amount').addEventListener('input', calcGST);
+            setGstRate(18);
+
+            ['disc-price', 'disc-percent', 'pct-val', 'pct-of'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calcDiscount);
+            });
+
+            // Close modal on backdrop click
+            document.getElementById('info-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'info-modal') closeModal();
+            });
+
+            // Initial Calculations
+            calcEMI();
+            calcSIP();
+            calcFD();
+            calcGST();
+            calcDiscount();
+        });
+    </script>
+</body>
+</html>
